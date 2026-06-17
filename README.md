@@ -27,15 +27,17 @@ It allows users to download videos easily by pasting a YouTube URL.
 ---
 
 ## 📁 Project Structure
+```text
 YoutubeDownloader/
 │
-├── static/ # CSS, images
-├── templates/ # HTML files
-├── main.py # Flask app entry point
-├──ffmpeg.exe(you should Install it by yourself not included in repo)
-├── package.json # Frontend dependencies (if any)
+├── static/                # CSS, images
+├── templates/             # HTML files
+├── main.py                # Flask app entry point
+├── ffmpeg.exe             # Required, not included in repository, you must install it by yourself
+├── package.json           # Frontend dependencies (if any)
 ├── tailwind.config.js
 └── README.md
+```
 
 
 ---
