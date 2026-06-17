@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+
+# Environment variables
+.env
+
+# IDE files
+.idea/
+
+# OS files
+.DS_Store
+
+
+ffmpeg.exe
+*.exe
+/ffmpeg/
+/bin/
+/build/
+
+ffmpeg.exe
+*.mp4
+*.exe
+*.zip
+*.rar
+venv/
+.venv/
+__pycache__/

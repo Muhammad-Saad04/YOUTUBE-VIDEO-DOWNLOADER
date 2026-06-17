@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Youtube Video Downloader</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @-webkit-keyframes rotate {
+      from {
+        -webkit-transform: rotate(0deg);
+      }
+
+      to {
+        -webkit-transform: rotate(360deg);
+      }
+    }
+
+    .load {
+      width: 100px;
+      height: 100px;
+      margin: 110px auto 0;
+      border: solid 10px #8822aa;
+      border-radius: 50%;
+      border-right-color: transparent;
+      border-bottom-color: transparent;
+      -webkit-transition: all 0.5s ease-in;
+      -webkit-animation-name: rotate;
+      -webkit-animation-duration: 1s;
+      -webkit-animation-iteration-count: infinite;
+      -webkit-animation-timing-function: linear;
+
+      transition: all 0.5s ease-in;
+      animation-name: rotate;
+      animation-duration: 1s;
+      animation-iteration-count: infinite;
+      animation-timing-function: linear;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900">
+  <nav class="flex justify-between items-center bg-red-500 px-10 shadow-lg">
+    <img src="./static/download-svgrepo-com (1).svg" width="80px" height="80px" alt="" />
+    <div class="title font-sans text-3xl font-bold text-white">
+      Youtube Downloader
+    </div>
+  </nav>
+  <main class="mt-[6vh] flex flex-col">
+    <div class="text-2xl">
+      <div class="text-5xl font-sans font-bold tracking-tight text-white text-center mb-[3vh] uppercase">
+        Welcome To The
+      </div>
+      <div class="text-5xl font-sans font-bold tracking-tight text-white text-center mb-[3vh] uppercase">
+        Youtube
+      </div>
+      <div class="text-5xl font-sans font-bold tracking-tight text-white text-center mb-[2vh] uppercase">
+        Video Downloader.
+      </div>
+    </div>
+    <div class="bg-slate-300 ml-[10vw] mr-[10vw] pb-[2vh]">
+      <div class="form mt-[6vh] ml-[3vw] pb-[4vh]">
+        <form action="{{ url_for('download') }}" method="post" id="downloadForm">
+          <input class="border border-red-500 p-3 w-[50vw] focus:outline-none focus:ring-0 focus:border-purple-700"
+            type="text" placeholder="Enter the YouTube Link" name="input" />
+          <select
+            class="border border-gray-50 bg-purple-700 text-white p-3 text-xl font-medium cursor-pointer transition duration-300 ease-in-out hover:bg-red-500 focus:outline-none focus:ring-0"
+            name="type" id="type">
+            <option value="video">Video</option>
+            <option value="audio">Audio</option>
+          </select>
+          <select
+            class="bg-purple-700 text-white p-3 text-xl font-medium cursor-pointer transition duration-300 ease-in-out hover:bg-red-500 focus:outline-none focus:ring-0"
+            name="video-options" class="hidden-select" id="video-options">
+            <option class="border-[7vw] border-zinc-50" value="720">
+              default(720p)
+            </option>
+            <option class="border-[7vw] border-zinc-50" value="240">
+              240p
+            </option>
+            <option class="border-[1vw] border-zinc-50" value="360">
+              360p
+            </option>
+            <option class="border-[1vw] border-zinc-50" value="420">
+              420p
+            </option>
+            <option class="border-[1vw] border-zinc-50" value="720">
+              720p
+            </option>
+            <option class="border-[1vw] border-zinc-50" value="1080">
+              1080p
+            </option>
+          </select>
+          <select
+            class="bg-purple-700 text-white p-3 text-xl font-medium cursor-pointer transition duration-300 ease-in-out hover:bg-red-500"
+            name="audio-options" class="hidden-select" id="audio-options">
+            <option value="m4a">m4a</option>
+            <option value="webm">webm</option>
+          </select>
+          <!-- Remove the submit button from here -->
+          <a href=""><button id="submit"
+              class="bg-red-500 px-2 py-3 mt-[3vh] text-xl text-white font-medium transition duration-300 ease-in-out hover:bg-purple-700"
+              type="submit">
+              Get Video
+            </button></a>
+        </form>
+      </div>
+
+      {% if error %}
+      <div class="text-center font-semibold">
+        {{error}}
+      </div>
+
+      {% else %}
+      <div class="loader hidden text-center text-xl text-black font-extrabold" id="loader">
+        Please wait your video is downloading in the server side. it can take some time and depends upon the video and
+        your network.
+        <div class="load hidden"></div>
+      </div>
+
+      <div class="wait hidden text-center text-xl text-black font-extrabold">
+        Your downloading is just going to start in few seconds or minutes just wait......
+        <div class="load hidden"></div>
+      </div>
+
+
+      {% endif %}
+    </div>
+  </main>
+  <section class="text-gray-600 body-font">
+    <div class="container px-5 py-24 mx-auto">
+      <div class="flex flex-col text-center w-full mb-20">
+        <h2 class="text-xs text-indigo-500 tracking-widest font-medium title-font mb-1">
+          Youtube video downloader offers following
+        </h2>
+        <h1 class="sm:text-4xl text-3xl font-medium title-font text-white">
+          Features
+        </h1>
+      </div>
+      <div class="flex flex-wrap -m-4">
+        <div class="p-4 md:w-1/3">
+          <div class="flex h-full bg-gray-100 p-8 flex-col">
+            <div class="flex items-center mb-3">
+              <div
+                class="w-10 h-10 mr-3 inline-flex items-center justify-center rounded-full bg-purple-700 text-white flex-shrink-0">
+                <i class="ri-volume-up-line"></i>
+              </div>
+              <h2 class="text-gray-900 text-lg title-font font-medium">
+                Audio Supported
+              </h2>
+            </div>
+            <div class="flex-grow">
+              <p class="leading-relaxed text-base">
+                Download your favourite videos in different audio formats.
+                Different formats that you can avail inclued m4a and also webm
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 md:w-1/3">
+          <div class="flex h-full bg-gray-100 p-8 flex-col">
+            <div class="flex items-center mb-3">
+              <div
+                class="w-10 h-10 mr-3 inline-flex items-center justify-center rounded-full bg-purple-700 text-white flex-shrink-0">
+                <i class="ri-tv-2-line"></i>
+              </div>
+              <h2 class="text-gray-900 text-lg title-font font-medium">
+                Resolutions
+              </h2>
+            </div>
+            <div class="flex-grow">
+              <p class="leading-relaxed text-base">
+                Download videos in different resolutions even in the high
+                quality.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 md:w-1/3">
+          <div class="flex h-full bg-gray-100 p-8 flex-col">
+            <div class="flex items-center mb-3">
+              <div
+                class="w-10 h-10 mr-3 inline-flex items-center justify-center rounded-full bg-purple-700 text-white flex-shrink-0">
+                <i class="ri-creative-commons-nc-line"></i>
+              </div>
+              <h2 class="text-gray-900 text-lg title-font font-medium">
+                No Ads
+              </h2>
+            </div>
+            <div class="flex-grow">
+              <p class="leading-relaxed text-base">
+                Have a complete ads free experince. Now Download the videos in
+                the completely distraction free environment
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="text-white text-2xl text-center">&copy;Muhammad Saad</footer>
+
+  <script>
+    function updateVisibility() {
+      var selectedValue = document.getElementById("type").value;
+
+      if (selectedValue === "video") {
+        document.getElementById("audio-options").classList.add("hidden");
+        document.getElementById("video-options").classList.remove("hidden");
+      } else if (selectedValue === "audio") {
+        document.getElementById("video-options").classList.add("hidden");
+        document.getElementById("audio-options").classList.remove("hidden");
+      }
+    }
+    document
+      .getElementById("type")
+      .addEventListener("change", updateVisibility);
+    document.addEventListener("DOMContentLoaded", function () {
+      updateVisibility();
+    });
+  </script>
+
+  <script>
+
+    document.getElementById("submit").addEventListener("click", function (event) {
+        document.querySelector(".loader").classList.remove("hidden");
+        document.querySelector(".load").classList.remove("hidden");
+        document.querySelector(".wait").classList.add("hidden");
+    });
+  </script>
+  <script>
+    document.getElementById("submit").addEventListener("click", function (event) {
+      setTimeout(() => {
+        document.querySelector(".loader").classList.add("hidden");
+        document.querySelector(".load").classList.add("hidden");
+        document.querySelector(".wait").classList.remove("hidden");
+
+      }, 10000)
+    })
+      
+  </script>
+</body>
+
+</html>
